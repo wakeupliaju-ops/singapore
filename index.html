@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1D9E75">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="싱가포르 여행">
+<meta name="description" content="4인 가족 싱가포르 18일 여행 가이드">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>🇸🇬 싱가포르 가족여행 2025</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f4f0;color:#1a2e1a;min-height:100vh}
+#app{max-width:520px;margin:0 auto;min-height:100vh;background:#f0f4f0}
+
+/* HEADER */
+.app-header{background:#fff;border-bottom:1px solid #e2e8e2;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.header-top{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;padding-top:calc(14px + env(safe-area-inset-top))}
+.header-flag{font-size:26px}
+.header-info h1{font-size:17px;font-weight:700;color:#1a2e1a}
+.header-info p{font-size:12px;color:#5a7a5a;margin-top:2px}
+.tab-bar{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px;gap:2px}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;padding:8px 11px;font-size:12px;font-weight:600;border:none;background:transparent;color:#5a7a5a;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .15s}
+.tab-btn.active{color:#1D9E75;border-bottom-color:#1D9E75}
+
+/* CONTENT */
+.tab-content{padding:14px 12px 80px}
+.section{display:none}
+.section.active{display:block}
+
+/* CARDS */
+.card{background:#fff;border:1px solid #e2e8e2;border-radius:12px;padding:14px;margin-bottom:10px}
+.card-title{font-size:11px;font-weight:700;color:#5a7a5a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+
+/* PHASE */
+.phase-header{padding:10px 14px;border-radius:8px;margin-bottom:8px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.phase1{background:#E1F5EE;color:#0F6E56}
+.phase2{background:#E6F1FB;color:#185FA5}
+.phase3{background:#EAF3DE;color:#3B6D11}
+
+/* DAY ROWS */
+.day-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f0f4f0}
+.day-row:last-child{border-bottom:none}
+.day-num{font-size:11px;font-weight:700;color:#0F6E56;min-width:34px;background:#E1F5EE;text-align:center;padding:2px 4px;border-radius:4px;flex-shrink:0;margin-top:1px}
+.day-main{font-size:13px;font-weight:600;line-height:1.4}
+.day-sub{font-size:11px;color:#5a7a5a;margin-top:2px}
+
+/* BADGES */
+.badge{display:inline-flex;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600;margin-right:4px;margin-top:4px}
+.bg-teal{background:#E1F5EE;color:#0F6E56}
+.bg-blue{background:#E6F1FB;color:#185FA5}
+.bg-amber{background:#FAEEDA;color:#854F0B}
+.bg-coral{background:#FAECE7;color:#993C1D}
+.bg-gray{background:#F1EFE8;color:#5F5E5A}
+.bg-green{background:#EAF3DE;color:#3B6D11}
+
+/* HOTEL */
+.hotel-card{border:1px solid #e2e8e2;border-radius:10px;padding:12px;margin-bottom:8px;background:#fff}
+.hotel-card.rec{border-color:#1D9E75;border-width:2px}
+.rec-pill{background:#E1F5EE;color:#0F6E56;font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px;display:inline-block;margin-bottom:6px}
+.hotel-name{font-size:14px;font-weight:700}
+.hotel-tier{font-size:11px;color:#5a7a5a;margin:2px 0 6px}
+.hotel-price{font-size:20px;font-weight:700;color:#1D9E75}
+.hotel-price span{font-size:11px;color:#5a7a5a;font-weight:400}
+.section-label{font-size:11px;font-weight:700;color:#5a7a5a;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px}
+
+/* BUDGET */
+.budget-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0f4f0;font-size:13px}
+.budget-row:last-child{border-bottom:none}
+.budget-label{color:#5a7a5a}
+.budget-val{font-weight:700;color:#1a2e1a}
+.total-box{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:8px;margin-top:10px;font-weight:700}
+.total-main{background:#E1F5EE;color:#0F6E56;font-size:15px}
+.total-sub{background:#F1EFE8;color:#5F5E5A;font-size:13px;margin-top:6px}
+.budget-note{font-size:11px;color:#5a7a5a;margin-top:10px;line-height:1.7}
+.range-label{display:flex;justify-content:space-between;font-size:12px;color:#5a7a5a;margin-bottom:6px}
+.range-val{font-weight:700;color:#1a2e1a}
+input[type=range]{width:100%;accent-color:#1D9E75;margin:4px 0}
+.range-ends{display:flex;justify-content:space-between;font-size:10px;color:#5a7a5a;margin-top:2px}
+
+/* TRACKER / CHECKLIST */
+.tracker-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f4f0;cursor:pointer;user-select:none}
+.tracker-item:last-child{border-bottom:none}
+.check-circle{width:24px;height:24px;border-radius:50%;border:2px solid #d0d8d0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;font-size:13px;color:transparent}
+.check-circle.done{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.t-label{font-size:13px;flex:1;transition:color .15s}
+.t-label.done{color:#aaa;text-decoration:line-through}
+.t-date{font-size:11px;color:#5a7a5a}
+.progress-wrap{margin-bottom:14px}
+.progress-header{display:flex;justify-content:space-between;font-size:12px;color:#5a7a5a;margin-bottom:6px}
+.progress-header span:last-child{font-weight:700;color:#1D9E75}
+.progress-track{height:6px;background:#e2e8e2;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:#1D9E75;border-radius:3px;transition:width .3s ease}
+.dday-label{font-size:11px;font-weight:700;background:#E1F5EE;color:#0F6E56;padding:6px 12px;border-radius:8px;margin-bottom:8px}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f0f4f0;cursor:pointer;user-select:none}
+.check-row:last-child{border-bottom:none}
+.check-box{width:20px;height:20px;border-radius:5px;border:2px solid #d0d8d0;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .15s;font-size:12px;color:transparent}
+.check-box.done{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.c-text{font-size:13px;line-height:1.5;flex:1;transition:color .15s}
+.c-text.done{color:#aaa;text-decoration:line-through}
+.dday-section{margin-bottom:16px}
+
+/* GUIDE */
+.guide-section{margin-bottom:16px}
+.guide-section:last-child{margin-bottom:0}
+.guide-head{font-size:13px;font-weight:700;color:#0F6E56;margin-bottom:8px;padding-bottom:6px;border-bottom:1.5px solid #E1F5EE}
+.guide-item{font-size:13px;color:#5a7a5a;padding:3px 0;line-height:1.6}
+.guide-item strong{color:#1a2e1a;font-weight:600}
+
+/* EMERGENCY */
+.emer-card{background:#fff;border:1px solid #e2e8e2;border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.emer-info{flex:1}
+.emer-label{font-size:13px;font-weight:700}
+.emer-num{font-size:18px;font-weight:700;color:#1D9E75;line-height:1.3}
+.emer-sub{font-size:11px;color:#5a7a5a;margin-top:1px}
+.call-btn{background:#E1F5EE;color:#0F6E56;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;flex-shrink:0;white-space:nowrap}
+.danger-box{background:#FAECE7;border:1px solid #f5c6bb;border-radius:8px;padding:10px 12px;font-size:12px;color:#993C1D;margin-top:8px;line-height:1.6;font-weight:600}
+.warning-box{background:#FAEEDA;border:1px solid #f9ddb0;border-radius:8px;padding:10px 12px;font-size:12px;color:#854F0B;margin-top:8px;line-height:1.6}
+
+/* AIRPORT */
+.rule-item{padding:9px 0;border-bottom:1px solid #f0f4f0;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.rule-item:last-child{border-bottom:none}
+.rule-icon{font-size:16px;flex-shrink:0;padding-top:1px}
+.rule-text{flex:1;line-height:1.6;color:#5a7a5a}
+.rule-text strong{color:#1a2e1a;font-weight:600}
+
+/* INSTALL BANNER */
+#installBanner{display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#1D9E75;color:#fff;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom));z-index:200;align-items:center;gap:10px}
+#installBanner p{flex:1;font-size:13px;font-weight:600}
+#installBanner button{background:#fff;color:#1D9E75;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+#installBanner .close-btn{background:transparent;color:#fff;font-size:18px;padding:4px;min-width:28px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="app-header">
+    <div class="header-top">
+      <div class="header-flag">🇸🇬</div>
+      <div class="header-info">
+        <h1>싱가포르 가족여행 2025</h1>
+        <p>4인 가족 · 18일 · 초등학생 포함</p>
+      </div>
+    </div>
+    <div class="tab-bar" id="tabBar"></div>
+  </div>
+  <div class="tab-content" id="tabContent"></div>
+</div>
+
+<div id="installBanner">
+  <p>📱 홈 화면에 앱으로 추가하기</p>
+  <button onclick="installApp()">설치</button>
+  <button class="close-btn" onclick="dismissInstall()">✕</button>
+</div>
+
+<script>
+const TABS = [
+  {id:'itinerary', label:'🗓 일정'},
+  {id:'hotel',     label:'🏨 호텔'},
+  {id:'budget',    label:'💰 예산'},
+  {id:'tracker',   label:'📋 예약'},
+  {id:'checklist', label:'✅ 체크리스트'},
+  {id:'guide',     label:'🗺 현지가이드'},
+  {id:'emergency', label:'🚨 긴급연락'},
+  {id:'airport',   label:'✈️ 공항'},
+];
+
+const ITINERARY = [
+  {phase:1,cls:'phase1',label:'센토사 리조트 베이스',range:'1~6일',days:[
+    {d:'1일',main:'인천 출발 → 싱가포르 도착',sub:'체크인 후 휴식 · 주변 산책'},
+    {d:'2일',main:'유니버설 스튜디오 싱가포르',sub:'오전 입장 · 오후 자유시간'},
+    {d:'3일',main:'S.E.A. 아쿠아리움',sub:'해양체험 · 케이블카 탑승'},
+    {d:'4일',main:'센토사 비치 & 실로소 요새',sub:'자유로운 해변 하루'},
+    {d:'5일',main:'어드벤처 코브 워터파크',sub:'온종일 물놀이'},
+    {d:'6일',main:'센토사 자유탐방 & 이동 준비',sub:'짐 정리 · 도심 숙소로 이동'},
+  ]},
+  {phase:2,cls:'phase2',label:'도심 탐험',range:'7~12일',days:[
+    {d:'7일',main:'마리나베이 & 가든스 바이 더 베이',sub:'슈퍼트리 야간 쇼 관람'},
+    {d:'8일',main:'차이나타운 & 리틀 인디아',sub:'로컬 음식 투어'},
+    {d:'9일',main:'싱가포르 동물원',sub:'나이트 사파리 옵션'},
+    {d:'10일',main:'오차드 로드 쇼핑',sub:'아이온 오차드 · 가족 쇼핑'},
+    {d:'11일',main:'싱가포르 과학센터',sub:'어린이 체험학습 · 오머니 씨어터'},
+    {d:'12일',main:'캄퐁 글람 & 아랍 스트리트',sub:'하지레인 · 술탄 모스크'},
+  ]},
+  {phase:3,cls:'phase3',label:'자연 & 근교',range:'13~18일',days:[
+    {d:'13일',main:'싱가포르 보타닉 가든',sub:'내셔널 오키드 가든'},
+    {d:'14일',main:'버드 파라다이스',sub:'새 공원 탐방 · 조류 쇼'},
+    {d:'15일',main:'조호르바루 당일치기',sub:'레고랜드 or 레고랜드 워터파크'},
+    {d:'16일',main:'부킷 티마 자연 보호구',sub:'트레킹 · 자연 산책'},
+    {d:'17일',main:'마지막 자유일 & 쇼핑',sub:'기념품 · 머라이언 파크'},
+    {d:'18일',main:'싱가포르 출발 → 인천 귀국',sub:'체크아웃 · 공항 이동'},
+  ]},
+];
+
+const HOTELS = {
+  sentosa:[
+    {name:'하드락 호텔 센토사',tier:'4성급 · 유니버설 워킹거리',price:'₩280,000',per:'/ 박 (4인)',badges:[['bg-teal','수영장'],['bg-teal','테마파크 인접'],['bg-gray','조식 별도']],rec:true},
+    {name:'리조트 월드 센토사',tier:'5성급 · 센토사 내 최중심',price:'₩420,000',per:'/ 박 (4인)',badges:[['bg-blue','풀빌라'],['bg-blue','카지노 단지'],['bg-amber','고가']]},
+    {name:'이비스 센토사',tier:'3성급 · 합리적 가격',price:'₩160,000',per:'/ 박 (4인)',badges:[['bg-green','가성비'],['bg-gray','기본시설']]},
+  ],
+  city:[
+    {name:'클라크 키 센트럴 호텔',tier:'4성급 · 클라크 키 강변',price:'₩240,000',per:'/ 박 (4인)',badges:[['bg-teal','강변뷰'],['bg-teal','MRT 인접'],['bg-gray','조식 포함']],rec:true},
+    {name:'파크로얄 마리나베이',tier:'5성급 · 마리나베이 전망',price:'₩380,000',per:'/ 박 (4인)',badges:[['bg-blue','인피니티풀'],['bg-blue','전망최고']]},
+    {name:'페어필드 마리나베이',tier:'3성급 · 깔끔하고 실용적',price:'₩180,000',per:'/ 박 (4인)',badges:[['bg-green','가성비'],['bg-gray','위치 좋음']]},
+  ],
+};
+
+const TRACKER_GROUPS = [
+  {title:'항공',items:[
+    {label:'항공권 예약 (왕복 4인)',sub:'대한항공 / 아시아나 / 싱가포르항공'},
+    {label:'좌석 선택 완료',sub:'가족석 인접 배치'},
+    {label:'기내식 특별 주문 (어린이 CHML)',sub:''},
+  ]},
+  {title:'숙박',items:[
+    {label:'센토사 호텔 예약 (6박)',sub:'1~6일차'},
+    {label:'도심 호텔 예약 (11박)',sub:'7~17일차'},
+  ]},
+  {title:'액티비티 사전 예약',items:[
+    {label:'유니버설 스튜디오 입장권',sub:'온라인 사전 구매 권장'},
+    {label:'S.E.A. 아쿠아리움',sub:'온라인 사전 구매'},
+    {label:'어드벤처 코브 워터파크',sub:''},
+    {label:'싱가포르 동물원 + 나이트 사파리',sub:''},
+    {label:'가든스 바이 더 베이',sub:'슈퍼트리 야간쇼 포함'},
+  ]},
+  {title:'서류 & 기타',items:[
+    {label:'여권 유효기간 확인 (전원)',sub:'6개월 이상 잔여 필요'},
+    {label:'여행자보험 가입',sub:''},
+    {label:'해외 데이터 로밍 or 유심 준비',sub:''},
+    {label:'SGD 환전',sub:'공항 환전소 or 시내 환전'},
+  ]},
+];
+
+const CHECKLIST_GROUPS = [
+  {label:'D-60 이전',items:['여권 유효기간 확인 (6개월 이상)','항공권 예약','숙소 예약 (센토사 + 도심)','여행자보험 가입']},
+  {label:'D-30',items:['유니버설 스튜디오 사전 예매','동물원 / 아쿠아리움 예매','가든스 바이 더 베이 예약','해외 유심 또는 로밍 예약','Grab 앱 설치 및 카드 등록']},
+  {label:'D-7',items:['온라인 체크인 (출발 24~48시간 전)','SGD 환전','짐 가방 점검 (수하물 규정 확인)','상비약 준비 (체온계, 해열제 등)','모든 예약 바우처 출력 or 저장']},
+  {label:'출발 당일 D-Day',items:['여권 4개 확인','항공권 (모바일 탑승권) 확인','SGD 현금 및 카드 지참','충전기 및 보조배터리 챙기기','3시간 전 공항 도착']},
+  {label:'귀국 후',items:['남은 SGD 환전','여행자보험 청구 (해당 시)','신용카드 해외 사용 내역 확인']},
+];
+
+const GUIDE_SECTIONS = [
+  {head:'💵 화폐 & 환율',items:[{k:'통화',v:'싱가포르 달러 (SGD)'},{k:'환율',v:'약 1 SGD = 1,000~1,050원'},{k:'팁',v:'팁 문화 없음. 대부분 카드 사용 가능'}]},
+  {head:'🌦 날씨',items:[{k:'기온',v:'연중 25~33°C, 고온다습'},{k:'우기',v:'11~1월 (스콜 잦음, 우산 필수)'},{k:'준비물',v:'선크림, 얇은 긴팔, 우산'}]},
+  {head:'🚇 교통',items:[{k:'MRT',v:'가장 편리. EZ-Link 카드 충전해서 사용'},{k:'Grab',v:'동남아 우버. 앱으로 택시 호출'},{k:'버스',v:'MRT 연계. 같은 EZ-Link 카드 사용'},{k:'센토사',v:'케이블카·모노레일·셔틀버스 이용'}]},
+  {head:'🍜 음식',items:[{k:'호커센터',v:'저렴한 로컬 음식 (3~8 SGD)'},{k:'칠리크랩',v:'꼭 먹어야 할 싱가포르 대표 음식'},{k:'할랄',v:'이슬람 할랄 식당 많음 (돼지고기 주의)'},{k:'물',v:'수돗물도 마실 수 있지만 생수 추천'}]},
+  {head:'📱 필수 앱',items:[{k:'Grab',v:'택시 호출'},{k:'Google Maps',v:'길찾기 (MRT 노선 포함)'},{k:'Klook / KKday',v:'액티비티 예매 할인'},{k:'XE Currency',v:'실시간 환율 계산'}]},
+  {head:'⚠️ 주의사항',items:[{k:'껌',v:'의약용 외 반입/판매 금지'},{k:'흡연',v:'지정 구역 외 금지. 벌금 엄격'},{k:'쓰레기 투기',v:'고액 벌금 부과'},{k:'대중교통',v:'음식물 반입 금지'}]},
+];
+
+const EMERGENCY = [
+  {num:'999',label:'경찰',sub:'싱가포르 경찰청',tel:'999'},
+  {num:'995',label:'구급차 · 소방',sub:'응급 의료 / 화재',tel:'995'},
+  {num:'1800-255-0000',label:'비경찰 긴급',sub:'비긴급 경찰 상담',tel:'18002550000'},
+  {num:'+65-6256-1188',label:'주싱가포르 한국대사관',sub:'여권 분실 · 긴급 영사',tel:'+6562561188'},
+  {num:'+65-9654-3528',label:'영사 긴급 (24시간)',sub:'야간 · 주말 긴급 연락',tel:'+6596543528'},
+  {num:'+82-2-3210-0404',label:'외교부 해외안전콜센터',sub:'한국 외교부 24시간',tel:'+82232100404'},
+  {num:'+82-2-1588-4000',label:'신용카드 분실 (BC/우리)',sub:'카드 즉시 정지 요청',tel:'+82215884000'},
+];
+
+/* ── 렌더러 ── */
+function renderItinerary(){
+  return ITINERARY.map(ph=>`
+    <div class="phase-header ${ph.cls}">🏷 ${ph.phase}단계 · ${ph.label} (${ph.range})</div>
+    <div class="card" style="padding:6px 14px">
+      ${ph.days.map(d=>`
+        <div class="day-row">
+          <div class="day-num">${d.d}</div>
+          <div><div class="day-main">${d.main}</div><div class="day-sub">${d.sub}</div></div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function hotelCards(arr){
+  return arr.map(h=>`
+    <div class="hotel-card ${h.rec?'rec':''}">
+      ${h.rec?'<div class="rec-pill">✓ 추천</div>':''}
+      <div class="hotel-name">${h.name}</div>
+      <div class="hotel-tier">${h.tier}</div>
+      <div class="hotel-price">${h.price} <span>${h.per}</span></div>
+      <div style="margin-top:6px">${h.badges.map(b=>`<span class="badge ${b[0]}">${b[1]}</span>`).join('')}</div>
+    </div>`).join('');
+}
+function renderHotel(){
+  return `<p style="font-size:12px;color:#5a7a5a;margin-bottom:10px">1단계(센토사)와 2단계(도심) 숙박 추천</p>
+    <div class="section-label">📍 센토사 (1~6일)</div>${hotelCards(HOTELS.sentosa)}
+    <div class="section-label">📍 도심 (7~18일)</div>${hotelCards(HOTELS.city)}`;
+}
+
+function renderBudget(){
+  return `<div class="card">
+    <div class="card-title">환율 설정</div>
+    <div class="range-label"><span>SGD/KRW 환율</span><span class="range-val" id="rateOut">1 SGD = 1,010 원</span></div>
+    <input type="range" min="900" max="1100" step="10" value="1010" id="rateSlider">
+    <div class="range-ends"><span>900원</span><span>1,100원</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">항목별 예산 (4인 · 18일)</div>
+    <div class="budget-row"><span class="budget-label">✈️ 항공권 (4인 왕복)</span><span class="budget-val" id="bFlight">₩2,800,000</span></div>
+    <div class="budget-row"><span class="budget-label">🏨 숙박 · 센토사 6박</span><span class="budget-val" id="bHotel1">₩1,680,000</span></div>
+    <div class="budget-row"><span class="budget-label">🏙 숙박 · 도심 11박</span><span class="budget-val" id="bHotel2">₩2,640,000</span></div>
+    <div class="budget-row"><span class="budget-label">🎟 입장료 · 액티비티</span><span class="budget-val" id="bTicket">₩2,020,000</span></div>
+    <div class="budget-row"><span class="budget-label">🍜 식비 (18일)</span><span class="budget-val" id="bFood">₩1,818,000</span></div>
+    <div class="budget-row"><span class="budget-label">🚇 현지 교통</span><span class="budget-val" id="bTrans">₩545,400</span></div>
+    <div class="budget-row"><span class="budget-label">🛍 쇼핑 · 기념품</span><span class="budget-val" id="bShop">₩600,000</span></div>
+    <div class="budget-row"><span class="budget-label">🛡 여행보험 · 기타</span><span class="budget-val" id="bMisc">₩400,000</span></div>
+    <div class="total-box total-main"><span>총 예상 비용 (4인)</span><span id="bTotal">₩12,503,400</span></div>
+    <div class="total-box total-sub"><span>1인당 평균</span><span id="bPer">₩3,125,850</span></div>
+    <p class="budget-note">* 항공·호텔은 KRW 고정값. 입장료·식비·교통은 환율 슬라이더로 실시간 변동.<br>
+    * 센토사: 하드락 기준 280,000원/박. 도심: 클라크 키 기준 240,000원/박.<br>
+    * 식비: 호커센터 중심, 1일 4인 SGD 100 기준.</p>
+  </div>`;
+}
+
+let trackerState = JSON.parse(localStorage.getItem('trackerState')||'{}');
+function renderTracker(){
+  let html = `<div class="progress-wrap"><div class="progress-header"><span id="tLabel">예약 완료 0 / 0</span><span id="tPct">0%</span></div><div class="progress-track"><div class="progress-fill" id="tFill" style="width:0%"></div></div></div>`;
+  TRACKER_GROUPS.forEach((g,gi)=>{
+    html += `<div class="card"><div class="card-title">${g.title}</div>`;
+    g.items.forEach((item,ii)=>{
+      const key=`${gi}-${ii}`;
+      const done=trackerState[key]?'done':'';
+      html += `<div class="tracker-item" onclick="toggleTracker('${key}')">
+        <div class="check-circle ${done}" id="tc_${key}">✓</div>
+        <div style="flex:1"><div class="t-label ${done}" id="tl_${key}">${item.label}</div>${item.sub?`<div class="t-date">${item.sub}</div>`:''}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  return html;
+}
+
+let checkState = JSON.parse(localStorage.getItem('checkState')||'{}');
+function renderChecklist(){
+  let html = `<div class="progress-wrap"><div class="progress-header"><span id="cLabel">완료 0 / 0</span><span id="cPct">0%</span></div><div class="progress-track"><div class="progress-fill" id="cFill" style="width:0%"></div></div></div>`;
+  CHECKLIST_GROUPS.forEach((g,gi)=>{
+    html += `<div class="dday-section"><div class="dday-label">${g.label}</div><div class="card" style="padding:4px 14px">`;
+    g.items.forEach((item,ii)=>{
+      const key=`${gi}-${ii}`;
+      const done=checkState[key]?'done':'';
+      html += `<div class="check-row" onclick="toggleCheck('${key}')">
+        <div class="check-box ${done}" id="cb_${key}">✓</div>
+        <div class="c-text ${done}" id="ct_${key}">${item}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  return html;
+}
+
+function renderGuide(){
+  return `<div class="card">${GUIDE_SECTIONS.map(s=>`
+    <div class="guide-section">
+      <div class="guide-head">${s.head}</div>
+      ${s.items.map(i=>`<div class="guide-item"><strong>${i.k}:</strong> ${i.v}</div>`).join('')}
+    </div>`).join('')}</div>`;
+}
+
+function renderEmergency(){
+  return `<p style="font-size:12px;color:#5a7a5a;margin-bottom:12px">번호를 탭하면 바로 전화 연결됩니다</p>
+  ${EMERGENCY.map(e=>`
+    <div class="emer-card">
+      <div class="emer-info">
+        <div class="emer-label">${e.label}</div>
+        <div class="emer-num">${e.num}</div>
+        <div class="emer-sub">${e.sub}</div>
+      </div>
+      <a class="call-btn" href="tel:${e.tel}">📞 전화</a>
+    </div>`).join('')}
+  <div class="card" style="margin-top:8px">
+    <div class="card-title" style="color:#993C1D">여권 분실 시 대처</div>
+    <div style="font-size:13px;line-height:1.9;color:#5a7a5a">
+      <strong style="color:#1a2e1a">1단계</strong> — 경찰서에서 <strong style="color:#1a2e1a">분실신고서 (Police Report)</strong> 발급<br>
+      <strong style="color:#1a2e1a">2단계</strong> — 한국대사관 방문 → <strong style="color:#1a2e1a">긴급여권 또는 여행증명서</strong> 신청<br>
+      <strong style="color:#1a2e1a">준비물</strong> — 여권사진 2매 + 신분증 지참
+    </div>
+  </div>`;
+}
+
+function renderAirport(){
+  return `
+  <div class="card">
+    <div class="card-title">위탁 수하물 규정</div>
+    <div class="rule-item"><span class="rule-icon">🧳</span><div class="rule-text"><strong>무게 제한:</strong> 이코노미 기준 23kg × 1~2개 (항공사별 상이)</div></div>
+    <div class="rule-item"><span class="rule-icon">📏</span><div class="rule-text"><strong>크기 제한:</strong> 3면 합 158cm 이하</div></div>
+    <div class="rule-item"><span class="rule-icon">🔋</span><div class="rule-text"><strong>배터리:</strong> 리튬배터리(보조배터리) 위탁 불가 — 기내 반입만 가능</div></div>
+    <div class="rule-item"><span class="rule-icon">🔪</span><div class="rule-text"><strong>날카로운 물건:</strong> 가위, 칼 등 위탁만 가능</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">기내 반입 (100ml 규정)</div>
+    <div class="rule-item"><span class="rule-icon">💧</span><div class="rule-text"><strong>액체류:</strong> 개당 100ml 이하, 투명 지퍼백 1L 이내에 담아야 함</div></div>
+    <div class="rule-item"><span class="rule-icon">🍼</span><div class="rule-text"><strong>유아 음식:</strong> 분유·이유식은 예외 허용 (탑승 구간 필요량)</div></div>
+    <div class="rule-item"><span class="rule-icon">💊</span><div class="rule-text"><strong>상비약:</strong> 처방전 있는 의약품 반입 가능. 처방전 함께 지참</div></div>
+    <div class="rule-item"><span class="rule-icon">💻</span><div class="rule-text"><strong>전자기기:</strong> 노트북은 보안검색 시 가방에서 꺼내야 함</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">싱가포르 입국 시 주의</div>
+    <div class="rule-item"><span class="rule-icon">🪴</span><div class="rule-text"><strong>껌:</strong> 치료용 외 반입 금지. 신고 없이 반입 시 벌금</div></div>
+    <div class="rule-item"><span class="rule-icon">🚭</span><div class="rule-text"><strong>전자담배:</strong> 싱가포르 반입 및 사용 전면 금지</div></div>
+    <div class="rule-item"><span class="rule-icon">💊</span><div class="rule-text"><strong>의약품:</strong> 코데인 함유 등 일부 성분 허가 필요. 처방전 필수</div></div>
+    <div class="rule-item"><span class="rule-icon">💵</span><div class="rule-text"><strong>현금:</strong> SGD 20,000 이상 반입 시 신고 의무</div></div>
+    <div class="danger-box">⛔ 마약류 반입은 사형 포함 극형에 처해질 수 있습니다. 절대 금지.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">인천공항 출발 팁</div>
+    <div class="rule-item"><span class="rule-icon">⏰</span><div class="rule-text"><strong>도착 시간:</strong> 국제선 출발 3시간 전 공항 도착 권장</div></div>
+    <div class="rule-item"><span class="rule-icon">📲</span><div class="rule-text"><strong>온라인 체크인:</strong> 출발 24~48시간 전 가능. 좌석 선점 유리</div></div>
+    <div class="rule-item"><span class="rule-icon">📡</span><div class="rule-text"><strong>유심:</strong> 인천공항 1층 도착장 통신사 부스에서 구매 가능</div></div>
+    <div class="rule-item"><span class="rule-icon">💱</span><div class="rule-text"><strong>환전:</strong> 시내 환전이 유리. 공항 환전은 급할 때만</div></div>
+  </div>`;
+}
+
+const RENDERERS = {
+  itinerary: renderItinerary,
+  hotel: renderHotel,
+  budget: renderBudget,
+  tracker: renderTracker,
+  checklist: renderChecklist,
+  guide: renderGuide,
+  emergency: renderEmergency,
+  airport: renderAirport,
+};
+
+/* ── 탭 전환 ── */
+let currentTab = 'itinerary';
+function showTab(id, btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentTab = id;
+  document.getElementById('tabContent').innerHTML = `<div class="section active">${RENDERERS[id]()}</div>`;
+  if(id==='budget') initBudget();
+  if(id==='tracker') updateTrackerProgress();
+  if(id==='checklist') updateCheckProgress();
+}
+
+const bar = document.getElementById('tabBar');
+TABS.forEach((t,i)=>{
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i===0?' active':'');
+  btn.textContent = t.label;
+  btn.onclick = ()=>showTab(t.id, btn);
+  bar.appendChild(btn);
+});
+
+/* ── 예산 로직 ── */
+function initBudget(){
+  const slider = document.getElementById('rateSlider');
+  if(slider) slider.oninput = calcBudget;
+  calcBudget();
+}
+function calcBudget(){
+  const slider = document.getElementById('rateSlider');
+  if(!slider) return;
+  const rate = parseInt(slider.value);
+  document.getElementById('rateOut').textContent = '1 SGD = ' + rate.toLocaleString('ko-KR') + ' 원';
+  const flight=2800000, hotel1=280000*6, hotel2=240000*11, shop=600000, misc=400000;
+  const ticket=Math.round(200*rate*4), food=Math.round(100*rate*18), trans=Math.round(30*rate*18);
+  const total=flight+hotel1+hotel2+ticket+food+trans+shop+misc;
+  const f=n=>'₩'+n.toLocaleString('ko-KR');
+  document.getElementById('bFlight').textContent=f(flight);
+  document.getElementById('bHotel1').textContent=f(hotel1);
+  document.getElementById('bHotel2').textContent=f(hotel2);
+  document.getElementById('bTicket').textContent=f(ticket);
+  document.getElementById('bFood').textContent=f(food);
+  document.getElementById('bTrans').textContent=f(trans);
+  document.getElementById('bShop').textContent=f(shop);
+  document.getElementById('bMisc').textContent=f(misc);
+  document.getElementById('bTotal').textContent=f(total);
+  document.getElementById('bPer').textContent=f(Math.round(total/4));
+}
+
+/* ── 예약 트래커 (localStorage 저장) ── */
+function toggleTracker(key){
+  trackerState[key]=!trackerState[key];
+  localStorage.setItem('trackerState', JSON.stringify(trackerState));
+  const circle=document.getElementById('tc_'+key);
+  const label=document.getElementById('tl_'+key);
+  if(trackerState[key]){circle.classList.add('done');label.classList.add('done');}
+  else{circle.classList.remove('done');label.classList.remove('done');}
+  updateTrackerProgress();
+}
+function updateTrackerProgress(){
+  const total=TRACKER_GROUPS.reduce((a,g)=>a+g.items.length,0);
+  const done=Object.values(trackerState).filter(Boolean).length;
+  const pct=Math.round(done/total*100);
+  const f=document.getElementById('tFill'),l=document.getElementById('tLabel'),p=document.getElementById('tPct');
+  if(f)f.style.width=pct+'%';if(l)l.textContent=`예약 완료 ${done} / ${total}`;if(p)p.textContent=pct+'%';
+}
+
+/* ── 체크리스트 (localStorage 저장) ── */
+function toggleCheck(key){
+  checkState[key]=!checkState[key];
+  localStorage.setItem('checkState', JSON.stringify(checkState));
+  const box=document.getElementById('cb_'+key);
+  const txt=document.getElementById('ct_'+key);
+  if(checkState[key]){box.classList.add('done');txt.classList.add('done');}
+  else{box.classList.remove('done');txt.classList.remove('done');}
+  updateCheckProgress();
+}
+function updateCheckProgress(){
+  const total=CHECKLIST_GROUPS.reduce((a,g)=>a+g.items.length,0);
+  const done=Object.values(checkState).filter(Boolean).length;
+  const pct=Math.round(done/total*100);
+  const f=document.getElementById('cFill'),l=document.getElementById('cLabel'),p=document.getElementById('cPct');
+  if(f)f.style.width=pct+'%';if(l)l.textContent=`완료 ${done} / ${total}`;if(p)p.textContent=pct+'%';
+}
+
+/* ── 초기 렌더 ── */
+document.getElementById('tabContent').innerHTML=`<div class="section active">${renderItinerary()}</div>`;
+
+/* ── PWA 설치 배너 ── */
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').style.display='flex';
+});
+function installApp(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; dismissInstall(); });
+}
+function dismissInstall(){
+  document.getElementById('installBanner').style.display='none';
+}
+
+/* ── 서비스워커 등록 ── */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
